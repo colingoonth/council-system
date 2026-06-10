@@ -1,0 +1,9 @@
+{
+  "slug": "PROJECT_TEMPLATE",
+  "state": "active",
+  "first_convened": null,
+  "last_touched": null,
+  "current_session": 0,
+  "project_vault": null,
+  "notes": "Replace this template on first convene. project_vault must be set on session 01."
+}

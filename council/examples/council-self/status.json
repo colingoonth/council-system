@@ -1,0 +1,9 @@
+{
+  "slug": "council-self",
+  "state": "closed",
+  "first_convened": "2026-06-05",
+  "last_touched": "2026-06-05",
+  "current_session": 1,
+  "project_vault": "main",
+  "notes": "Session 01 verdict: UNIFIED_OPTION. Markdown-level fixes applied. Logging implementation deferred (see _meta/logging-spec.md). Deferred structural fixes have origin paths in _meta/deferred-fixes.md."
+}

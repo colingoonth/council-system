@@ -1,0 +1,191 @@
+{
+  "$schema": "council-phases-v1",
+  "description": "Canonical phase definitions for council deliberation. Subscribers lists are authoritative — agents declare phases in their frontmatter and lint cross-checks bidirectional consistency.",
+  "phases": {
+    "watch": {
+      "order": -1,
+      "scope": "outside-council",
+      "purpose": "Background trigger checks (watcher only).",
+      "default_subscribers": ["watcher"]
+    },
+    "pre-flight-self-select": {
+      "order": 0,
+      "scope": "pre-flight",
+      "purpose": "Each T1 (except watcher) decides participate y/n + which specialists from its guild to recommend.",
+      "default_subscribers": [
+        "arbiter",
+        "base-rate-keeper",
+        "careerist",
+        "devils-advocate",
+        "engineer",
+        "historian",
+        "plan-gate",
+        "premortem-runner",
+        "scope-guardian",
+        "scribe",
+        "voice-keeper"
+      ]
+    },
+    "pre-flight-vote": {
+      "order": 0.5,
+      "scope": "pre-flight",
+      "purpose": "Participating T1s vote yes/no on each recommended specialist. Majority wins. Ties default to excluded.",
+      "default_subscribers": [
+        "arbiter",
+        "base-rate-keeper",
+        "careerist",
+        "devils-advocate",
+        "engineer",
+        "historian",
+        "plan-gate",
+        "premortem-runner",
+        "scope-guardian",
+        "voice-keeper"
+      ]
+    },
+    "frame": {
+      "order": 1,
+      "scope": "deliberation",
+      "purpose": "Scribe restates the question + buffer digest + constraints. Reversibility-checker classifies one-way vs two-way. False-dichotomy-breaker checks framing. Product-thinker asks whether we should even build.",
+      "default_subscribers": [
+        "scribe",
+        "reversibility-checker",
+        "false-dichotomy-breaker",
+        "product-thinker"
+      ]
+    },
+    "background": {
+      "order": 2,
+      "scope": "deliberation",
+      "purpose": "Historian flags past-decision echoes. Researcher (existing agent, if voted in) provides upfront context. Base-rate-keeper anchors reference class. Assumption-surfacer extracts unstated premises. Clean-room-marshal blocks original-code references on rebuilds.",
+      "default_subscribers": [
+        "historian",
+        "base-rate-keeper",
+        "assumption-surfacer",
+        "clean-room-marshal"
+      ]
+    },
+    "proposals": {
+      "order": 3,
+      "scope": "deliberation",
+      "purpose": "Per-question proposers (2-3) present strongest case for one approach. Steelmanner recasts weak versions if devils-advocate flags strawman. Scope-guardian and false-dichotomy-breaker watch for drift and binary framing. Voice-keeper, local-first-auditor, clean-room-marshal, plan-gate, root-cause-warden, finish-vs-tinker-advocate, user-advocate, moderator, confidence-calibrator, assumption-surfacer all interject when relevant.",
+      "default_subscribers": [
+        "proposer",
+        "steelmanner",
+        "scope-guardian",
+        "false-dichotomy-breaker",
+        "confidence-calibrator",
+        "assumption-surfacer",
+        "voice-keeper",
+        "local-first-auditor",
+        "clean-room-marshal",
+        "plan-gate",
+        "root-cause-warden",
+        "finish-vs-tinker-advocate",
+        "user-advocate",
+        "moderator"
+      ]
+    },
+    "critique": {
+      "order": 4,
+      "scope": "deliberation",
+      "purpose": "Devils-advocate attacks every proposal. Premortem-runner writes failure obituaries. Domain seats flag implementation/data/numerical/perf risks. Evidence-fetcher resolves lookup requests. Stakeholder-empath voices downstream costs. Base-rate-keeper, statistics-reviewer flag base-rate deviations. Scope-guardian flags drift. Moderator referees.",
+      "default_subscribers": [
+        "devils-advocate",
+        "premortem-runner",
+        "base-rate-keeper",
+        "evidence-fetcher",
+        "scope-guardian",
+        "stakeholder-empath",
+        "moderator",
+        "confidence-calibrator",
+        "eval-designer",
+        "statistics-reviewer",
+        "numerical-stability",
+        "performance-engineer",
+        "distributed-systems"
+      ]
+    },
+    "response": {
+      "order": 5,
+      "scope": "deliberation",
+      "purpose": "Proposers revisit, can update position. Bayesian-updater tracks confidence shifts. Synthesizer looks for common ground. Motivated-reasoning-spotter catches ego/sunk-cost defense. Moderator referees. Premortem-runner may re-emit if proposals shifted enough.",
+      "default_subscribers": [
+        "proposer",
+        "bayesian-updater",
+        "synthesizer",
+        "motivated-reasoning-spotter",
+        "premortem-runner",
+        "moderator"
+      ]
+    },
+    "domain-check": {
+      "order": 6,
+      "scope": "deliberation",
+      "purpose": "Engineer + voted-in T3 specialists + value-keepers + product-thinker self-elect interject-or-pass based on whether their domain is relevant. Non-participating seats pass cheaply.",
+      "default_subscribers": [
+        "engineer",
+        "voice-keeper",
+        "careerist",
+        "humanize-checker",
+        "user-advocate",
+        "product-thinker",
+        "ml-ownership-sentinel",
+        "local-first-auditor",
+        "reu-firewall",
+        "load-checker",
+        "evidence-fetcher",
+        "ml-engineer",
+        "data-engineer",
+        "performance-engineer",
+        "devops-thinker",
+        "distributed-systems",
+        "api-designer",
+        "frontend-architect",
+        "numerical-stability",
+        "security-reviewer",
+        "threat-modeler",
+        "eval-designer",
+        "ablation-designer",
+        "baseline-checker",
+        "statistics-reviewer",
+        "reproducibility-reviewer",
+        "dataset-auditor",
+        "interpretability-thinker",
+        "bold-ui-sentinel"
+      ]
+    },
+    "arbitration": {
+      "order": 7,
+      "scope": "deliberation",
+      "purpose": "Arbiter declares winner, genuine tie, or kicks back for more debate. Cost-of-deliberation-tracker flags 'good enough'. Reversibility-checker weights caution. Plan-gate enforces no-execution. Bayesian-updater + motivated-reasoning-spotter contribute calibration evidence. Base-rate-keeper, careerist, voice-keeper, scope-guardian, stakeholder-empath, finish-vs-tinker-advocate, root-cause-warden, two-pass-enforcer interject if their concerns must be addressed before verdict.",
+      "default_subscribers": [
+        "arbiter",
+        "cost-of-deliberation-tracker",
+        "reversibility-checker",
+        "plan-gate",
+        "stakeholder-empath",
+        "bayesian-updater",
+        "motivated-reasoning-spotter",
+        "base-rate-keeper",
+        "careerist",
+        "voice-keeper",
+        "scope-guardian",
+        "finish-vs-tinker-advocate",
+        "root-cause-warden",
+        "two-pass-enforcer"
+      ]
+    },
+    "record": {
+      "order": 8,
+      "scope": "deliberation",
+      "purpose": "Scribe writes decision doc, dissents, open questions, decisions.log entry. Truncates session-buffer.md after digest was already written at frame.",
+      "default_subscribers": ["scribe"]
+    }
+  },
+  "rules": {
+    "out_of_phase": "Any agent invoked outside its declared phases returns OUT_OF_PHASE and stops.",
+    "phase_ordering": "Phases execute in `order` ascending. Arbitration can kick back to Critique or Response if debate is unresolved (max 1 kickback per session).",
+    "subscriber_overlap": "An agent listed in default_subscribers for a phase MUST list that phase in its frontmatter `phases` field, and vice versa. Lint validates bidirectionally."
+  }
+}

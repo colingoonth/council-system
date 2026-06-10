@@ -1,0 +1,23 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Python (lint tool)
+__pycache__/
+*.pyc
+
+# Install backups — never commit someone's backed-up agents
+.council-backup-*/
+
+# Live observability output, if you ever wire it up in-repo
+metrics.jsonl
+_aggregates/
+
+# NOTE: council/PROJECT_TEMPLATE/ and council/examples/ ARE tracked on purpose.
+# Their empty placeholder files (session-buffer.md, decisions.log, sessions/.keep)
+# are part of the shipped skeleton — do not add ignore rules that match them.
